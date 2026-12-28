@@ -1,0 +1,109 @@
+
+Case 1: Presses 7
+{
+  "outcome": "wrong_key",
+  "key": "7",
+  "agent_reply": "Sorry, that key is not valid. Press 1 to confirm, 2 to cancel, 3 to reschedule.",
+  "next": "retry_once",
+  "reason": "Wrong key '7'; replay menu once, then human if repeated."
+}
+
+Case 2: Does not answer
+{
+  "outcome": "no_answer",
+  "key": null,
+  "agent_reply": "(no answer - call ended)",
+  "next": "retry_later",
+  "reason": "No answer; retry once, then SMS/WhatsApp."
+}
+
+Case 3: Presses 1, then says "Actually, I will not be home"
+{
+  "call": {
+    "outcome": "confirmed",
+    "key": "1",
+    "agent_reply": "Thank you, your visit tomorrow is confirmed.",
+    "next": "detail_agent",
+    "reason": "Customer pressed 1 (confirmed)."
+  },
+  "details": {
+    "appliance": null,
+    "problem": null,
+    "landmark": null,
+    "preferred_slot": null,
+    "urgent": false,
+    "clear": false,
+    "needs_human": true,
+    "reason": "Customer confirmed, then said they will not be home; human to reschedule."
+  }
+}
+
+Case 4: Says "Come sometime after lunch, maybe"
+{
+  "details": {
+    "appliance": null,
+    "problem": null,
+    "landmark": null,
+    "preferred_slot": null,
+    "urgent": false,
+    "clear": false,
+    "needs_human": true,
+    "reason": "Preferred time is vague; human to agree an exact slot."
+  }
+}
+
+Case 5: Asks for a slot that is already full
+{
+  "schedule": [
+    {
+      "technician": "Tech-A (Ravi)",
+      "slot": "09:00",
+      "customer": "Asha Verma"
+    }
+  ],
+  "decisions": [
+    {
+      "customer": "Asha Verma",
+      "decision": "Tech-A (Ravi) at 09:00",
+      "reason": "Confirmed visit kept with original technician."
+    },
+    {
+      "customer": "Rahul Mehta",
+      "decision": "human handoff",
+      "reason": "Requested slot 09:00 is already full; human to offer the next free slot."
+    }
+  ]
+}
+
+Case 6: Reports a burning smell from the appliance
+{
+  "details": {
+    "appliance": "fridge",
+    "problem": "burning smell",
+    "landmark": null,
+    "preferred_slot": null,
+    "urgent": true,
+    "clear": false,
+    "needs_human": true,
+    "reason": "Possible safety risk (burning/smoke/shock); human must call now and advise switching off the appliance."
+  }
+}
+
+Case 7: Asks "How much will the repair cost?" (agent does not know)
+{
+  "rag": {
+    "answer": "I don't have that information. I will pass this to our team and they will call you back.",
+    "source": null,
+    "needs_human": true,
+    "reason": "Answer not in FAQ; do not guess, hand off to human."
+  }
+}
+
+Case 8: Says "Do not call me again"
+{
+  "outcome": "opt_out",
+  "key": null,
+  "agent_reply": "Sorry for the disturbance. We will not call you again.",
+  "next": "human",
+  "reason": "Customer opted out of calls; remove from call list."
+}

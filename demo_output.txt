@@ -1,0 +1,47 @@
+== Call responses (all saved) ==
+V01 Asha Verma     confirmed    Thank you, your visit tomorrow is confirmed.
+     details: {"appliance": "fridge", "problem": "not cooling", "landmark": "near city school", "preferred_slot": "09:00", "urgent": false, "clear": true, "needs_human": false, "reason": "Details extracted cleanly."}
+V02 Rahul Mehta    cancelled    Your visit is cancelled. Thank you for telling us.
+V03 Priya Nair     confirmed    Thank you, your visit tomorrow is confirmed.
+     details: {"appliance": "AC", "problem": "water leaking", "landmark": "metro ke paas", "preferred_slot": "16:00", "urgent": false, "clear": true, "needs_human": false, "reason": "Details extracted cleanly."}
+V04 Karan Singh    no_answer    (no answer - call ended)
+V05 Meena Iyer     reschedule   No problem, let us pick a new time.
+     details: {"appliance": "washing machine", "problem": "not starting", "landmark": "opposite petrol pump", "preferred_slot": "11:00", "urgent": false, "clear": true, "needs_human": false, "reason": "Details extracted cleanly."}
+V06 Arjun Patel    confirmed    Thank you, your visit tomorrow is confirmed.
+     details: {"appliance": "microwave", "problem": "not starting", "landmark": "near temple", "preferred_slot": "14:00", "urgent": false, "clear": true, "needs_human": false, "reason": "Details extracted cleanly."}
+V07 Sana Khan      wrong_key    Sorry, that key is not valid. Press 1 to confirm, 2 to cancel, 3 to reschedule.
+V08 Vikram Rao     confirmed    Thank you, your visit tomorrow is confirmed.
+     details: {"appliance": "AC", "problem": "not cooling", "landmark": "beside hospital", "preferred_slot": "09:00", "urgent": false, "clear": true, "needs_human": false, "reason": "Details extracted cleanly."}
+V09 Divya Menon    cancelled    Your visit is cancelled. Thank you for telling us.
+V10 Nikhil Das     confirmed    Thank you, your visit tomorrow is confirmed.
+     details: {"appliance": "geyser", "problem": "burning smell", "landmark": null, "preferred_slot": null, "urgent": true, "clear": false, "needs_human": true, "reason": "Possible safety risk (burning/smoke/shock); human must call now and advise switching off the appliance."}
+
+== Tomorrow's schedule by technician ==
+Tech-A (Ravi)    09:00  Asha Verma
+Tech-A (Ravi)    14:00  Sana Khan (unconfirmed)
+Tech-A (Ravi)    16:00  Karan Singh (unconfirmed)
+Tech-B (Imran)   09:00  Vikram Rao
+Tech-B (Imran)   11:00  Farah Ali
+Tech-B (Imran)   16:00  Tina Bose
+Tech-C (Suresh)  09:00  Manoj Kumar
+Tech-C (Suresh)  11:00  Gopal Reddy
+Tech-C (Suresh)  14:00  Arjun Patel
+Tech-C (Suresh)  16:00  Priya Nair
+
+== Decisions (one-line reason each) ==
+Asha Verma                   Tech-A (Ravi) at 09:00 Confirmed visit kept with original technician.
+Rahul Mehta                  slot freed             Customer cancelled; slot released.
+Priya Nair                   Tech-C (Suresh) at 16:00 Confirmed visit kept with original technician.
+Karan Singh                  retry contact          Outcome 'no_answer'; slot held until retry, not freed yet.
+Karan Singh (unconfirmed)    Tech-A (Ravi) at 16:00 Slot held while we retry contact.
+Meena Iyer                   to reschedule          Customer asked to reschedule; slot released.
+Arjun Patel                  Tech-C (Suresh) at 14:00 Confirmed visit kept with original technician.
+Sana Khan                    retry contact          Outcome 'wrong_key'; slot held until retry, not freed yet.
+Sana Khan (unconfirmed)      Tech-A (Ravi) at 14:00 Slot held while we retry contact.
+Vikram Rao                   Tech-B (Imran) at 09:00 Confirmed visit kept with original technician.
+Divya Menon                  slot freed             Customer cancelled; slot released.
+Nikhil Das                   human handoff          Possible safety risk (burning/smoke/shock); human must call now and advise switching off the appliance.
+Farah Ali                    Tech-B (Imran) at 11:00 Waiting-list customer filled a freed slot.
+Gopal Reddy                  Tech-C (Suresh) at 11:00 Waiting-list customer filled a freed slot.
+Tina Bose                    Tech-B (Imran) at 16:00 Waiting-list customer filled a freed slot.
+Manoj Kumar                  Tech-C (Suresh) at 09:00 Waiting-list customer filled a freed slot.
